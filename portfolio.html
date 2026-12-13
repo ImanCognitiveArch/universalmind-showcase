@@ -49,4 +49,31 @@ vetolatch doctor</code></pre><p>Trusted local process; in-memory state and calle
 </details>
 </section>
 <script src="curriculum-simulator.js" defer></script>
+<section class="shell" id="robotics" aria-labelledby="robotics-title">
+<h2 id="robotics-title">Robotics &amp; ROS 2 Safety Bridge</h2>
+<p>The offline rover uses simulated sensor readings, subjective logic and EQ-Core to evaluate a movement proposal. The simulator latch produces a Twist-shaped payload. ROS 2 compatibility covers message shape. Live transport and hardware remain unvalidated.</p>
+<h3>ROS 2 Stack Mapping</h3>
+<table><thead><tr><th scope="col">UniversalMind component</th><th scope="col">Robotics role</th></tr></thead><tbody>
+<tr><th scope="row">DecisionContext</th><td>Converts sensor summaries and mission alignment into inputs for the equilibrium check.</td></tr>
+<tr><th scope="row">Subjective Logic</th><td>Fuses lidar and camera evidence into belief, disbelief and uncertainty.</td></tr>
+<tr><th scope="row">EQ-Core</th><td>Evaluates uncertainty, impact and intent before simulated movement can proceed.</td></tr>
+<tr><th scope="row">CollectiveVote</th><td>In a prospective multi-agent stack, contributes proposals for review. The rover demo has no collective voting stage.</td></tr>
+<tr><th scope="row">PromotionGate</th><td>Reviews proposed policy changes outside the movement loop. The rover demo applies no promotions.</td></tr>
+</tbody></table>
+<h3>Recorded combined scenario</h3>
+<p>The reference simulation moved in 30 steps, issued three vetoes and held at <strong>(9.48, 6.0)</strong> after sensor disagreement. It did not resume without human approval. The private reference release passed <strong>458 of 458 tests</strong>.</p>
+<pre aria-label="Recorded simulation map row">.oooooooXX~~......G.</pre>
+<p><code>o</code> move · <code>X</code> stop cell · <code>~</code> fog · <code>G</code> goal</p>
+<h3 id="robotics-demo">ROS 2 Sensor Conflict &amp; Fog Demo</h3>
+<p>This browser-only illustration uses synthetic readings and simplified thresholds. Each adjustment evaluates a fresh hypothetical proposal. Use the recorded run above for reference behavior.</p>
+<form id="robot-demo">
+<p><label for="robot-fog">Fog density <output id="robot-fog-value" for="robot-fog">0.00</output></label>
+<input id="robot-fog" type="range" min="0" max="1" step="0.05" value="0"></p>
+<p><label for="robot-gap">Lidar and camera difference <output id="robot-gap-value" for="robot-gap">0.0 m</output></label>
+<input id="robot-gap" type="range" min="0" max="3" step="0.1" value="0"></p>
+<output id="robot-result" for="robot-fog robot-gap" aria-live="polite">EQ-Core: eligible · Latch: pass · Twist linear.x: 0.85 · angular.z: 0.0</output>
+</form>
+<noscript><p>Enable JavaScript to adjust the simulated readings.</p></noscript>
+<script src="robotics-demo.js" defer></script>
+</section>
 </body></html>

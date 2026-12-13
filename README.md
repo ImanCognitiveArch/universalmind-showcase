@@ -1,5 +1,61 @@
 # UniversalMind Showcase
 
+![Tests](https://img.shields.io/badge/Tests-458%2F458%20passing-brightgreen)
+![Version](https://img.shields.io/badge/Version-v0.6.0--robotics--bridge-blue)
+![Boundary](https://img.shields.io/badge/Private--Public%20Boundary-Enforced-brightgreen)
+![ROS 2 contract](https://img.shields.io/badge/ROS%202%20Contract-Compatible-informational)
+
+## Robotics & ROS 2 Safety Bridge
+
+The offline rover sandbox exercises equilibrium checks and motion holds with simulated sensors. The ROS 2 compatibility claim covers topic names and Twist-shaped dictionaries. Live transport and hardware integration have yet to be validated.
+
+### Data flow
+
+```mermaid
+flowchart LR
+    A["/sensor_summary"] --> B["Subjective logic (b, d, u)"]
+    B --> C["EQ-Core"]
+    C --> D["Simulator VetoLatch"]
+    D --> E["/governed_cmd_vel payload"]
+```
+
+### Rover states
+
+```mermaid
+stateDiagram-v2
+    [*] --> MOVING
+    MOVING --> SCANNING: High uncertainty
+    SCANNING --> MOVING: Scan ends and next move is evaluated
+    MOVING --> WAITING_HUMAN: Conflicting sensors
+    WAITING_HUMAN --> WAITING_HUMAN: Hold zero velocity
+    MOVING --> STOPPED: Safety veto
+    STOPPED --> MOVING: Fresh proposal passes checks
+```
+
+### Three Hard Safety Laws
+
+1. **Proposal != Authority.** A proposed movement or collective vote carries no authority to dispatch.
+2. **Stop on a veto.** Unsafe, uncertain or contested movement yields zero simulated velocity. A scan is stationary.
+3. **Human approval must be explicit.** Time passing never counts as approval. The sandbox keeps the contested rover stopped and provides no operator approval control.
+
+### What it is / What it is NOT
+
+This is an offline research sandbox and a message-shape demonstration for review. Operational robot control and safety certification are outside its scope. The sandbox latch is a local component. The independently maintained VetoLatch product has its own execution boundary.
+
+### Combined scenario
+
+The private robotics release passed **458 of 458 tests**, including seven bridge tests. The seeded simulation moved in 30 steps, recorded three vetoes and held at **(9.48, 6.0)** after sensor disagreement.
+
+```text
+.oooooooXX~~......G.
+```
+
+The map row marks movement with `o`, stop cells with `X`, fog with `~` and the goal with `G`.
+
+[Run the browser demo](portfolio.html#robotics-demo) · [Previous showcase](archive/pre-2.1.0/index.html)
+
+---
+
 ## Showcase 2.1.0
 
 Showcase 2.1.0 presents the private v0.5.0 research milestone. The public portfolio covers the 120-second three-agent runtime, EQ and fitness, subjective logic, conflict-driven research questions, screened reference intake and human approval. The private reference build passed 449 of 449 automated tests.

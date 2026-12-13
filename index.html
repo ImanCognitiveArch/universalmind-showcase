@@ -202,5 +202,21 @@
 <p><a href="portfolio.html#live-hamooni">Explore the architecture and evidence simulator</a> · <a href="archive/pre-2.1.0/index.html">Previous showcase</a></p>
 <p>Engineering evidence · 449 of 449 automated tests passed on the private v0.5.0 reference build.</p>
 </section>
+<section class="shell" id="robotics" aria-labelledby="robotics-title">
+<h2 id="robotics-title">Robotics &amp; ROS 2 Safety Bridge</h2>
+<p>The offline rover uses simulated sensor readings, subjective logic and EQ-Core to evaluate a movement proposal. The simulator latch produces a Twist-shaped payload. ROS 2 compatibility covers message shape. Live transport and hardware remain unvalidated.</p>
+<h3>ROS 2 Stack Mapping</h3>
+<table><thead><tr><th scope="col">UniversalMind component</th><th scope="col">Robotics role</th></tr></thead><tbody>
+<tr><th scope="row">DecisionContext</th><td>Converts sensor summaries and mission alignment into inputs for the equilibrium check.</td></tr>
+<tr><th scope="row">Subjective Logic</th><td>Fuses lidar and camera evidence into belief, disbelief and uncertainty.</td></tr>
+<tr><th scope="row">EQ-Core</th><td>Evaluates uncertainty, impact and intent before simulated movement can proceed.</td></tr>
+<tr><th scope="row">CollectiveVote</th><td>In a prospective multi-agent stack, contributes proposals for review. The rover demo has no collective voting stage.</td></tr>
+<tr><th scope="row">PromotionGate</th><td>Reviews proposed policy changes outside the movement loop. The rover demo applies no promotions.</td></tr>
+</tbody></table>
+<h3>Recorded combined scenario</h3>
+<p>The reference simulation moved in 30 steps, issued three vetoes and held at <strong>(9.48, 6.0)</strong> after sensor disagreement. It did not resume without human approval. The private reference release passed <strong>458 of 458 tests</strong>.</p>
+<pre aria-label="Recorded simulation map row">.oooooooXX~~......G.</pre>
+<p><code>o</code> move · <code>X</code> stop cell · <code>~</code> fog · <code>G</code> goal</p>
+<p><a href="portfolio.html#robotics-demo">Try the fog and sensor conflict demo</a></p></section>
 </body>
 </html>
