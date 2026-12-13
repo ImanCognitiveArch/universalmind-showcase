@@ -1,5 +1,11 @@
 # UniversalMind Evaluation SDK - 30-Minute Evaluation Guide
 
+## Showcase 2.1.0
+
+Use the 2.1.0 portfolio for a browser-based evaluation of the architecture. In the evidence simulator, enter (0,0) for insufficient evidence, (7,1) for consolidated, (2,2) for contested suspension and (3,0) for provisional. Check that b + d + u sums to one within display rounding. Expand the runtime, surprise and intake sections to review their implementation boundaries. The private reference build passed 449 of 449 automated tests. The original SDK procedure below applies to its separate evaluation build.
+
+[Interactive portfolio](portfolio.html#live-hamooni) · [Previous showcase](archive/pre-2.1.0/index.html)
+
 **Version:** 0.3.0a1-eval
 **Status:** EVALUATION ONLY - Not for production use
 **Audience:** First-time external technical evaluator
