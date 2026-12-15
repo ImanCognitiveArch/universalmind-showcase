@@ -5,6 +5,10 @@
 ![Boundary](https://img.shields.io/badge/Private--Public%20Boundary-Enforced-brightgreen)
 ![ROS 2 contract](https://img.shields.io/badge/ROS%202%20Contract-Compatible-informational)
 
+## Showcase v2.3.0
+
+I integrated [WisdomKhosravaniNexus](WISDOM_KHOSRAVANI_NEXUS.md) into UniversalMind's Live HAMOONI calibration workflow. It reviews candidates and records reasons for human review.
+
 ## Robotics & ROS 2 Safety Bridge
 
 The offline rover sandbox exercises equilibrium checks and motion holds with simulated sensors. The ROS 2 compatibility claim covers topic names and Twist-shaped dictionaries. Live transport and hardware integration have yet to be validated.
