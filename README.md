@@ -7,6 +7,8 @@
 
 ## Showcase v2.3.0
 
+<img src="assets/universalmind-quill.webp" width="100" height="100" alt="Quill with circuit traces"><br><sub>UniversalMind</sub>
+
 I integrated [WisdomKhosravaniNexus](WISDOM_KHOSRAVANI_NEXUS.md) into UniversalMind's Live HAMOONI calibration workflow. It reviews candidates and records reasons for human review.
 
 ## Robotics & ROS 2 Safety Bridge

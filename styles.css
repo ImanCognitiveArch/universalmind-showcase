@@ -97,3 +97,7 @@ a:where(:focus-visible) {
   outline: 2px solid #f0d99c;
   outline-offset: 4px;
 }
+
+.wisdom-mark { width: 100px; margin: 0 0 1rem; text-align: center; }
+.wisdom-mark img { display: block; border-radius: 18px; }
+.wisdom-mark figcaption { margin-top: .35rem; font-size: .75rem; color: var(--muted); }
