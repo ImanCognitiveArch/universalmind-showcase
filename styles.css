@@ -84,3 +84,16 @@ footer { min-height: 100px; border-top: 1px solid var(--line); display: flex; al
   .proof-strip div:last-child { border-bottom: 0; }
   footer { flex-direction: column; justify-content: center; gap: 8px; align-items: flex-start; }
 }
+
+/* Keep content links readable in both history states on the dark palette. */
+a:where(:link, :visited) {
+  color: #9af0cb;
+  text-underline-offset: .2em;
+}
+a:where(:hover) {
+  color: #f0d99c;
+}
+a:where(:focus-visible) {
+  outline: 2px solid #f0d99c;
+  outline-offset: 4px;
+}
