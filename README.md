@@ -1,4 +1,49 @@
-# UniversalMind Showcase
+<p align="center">
+  <img src="assets/universalmind-quill.webp" width="160" height="160" alt="UniversalMind quill with circuit traces">
+</p>
+
+<h1 align="center">UniversalMind Showcase</h1>
+<p align="center"><strong>Evidence you can trace. Decisions a human can review.</strong></p>
+<p align="center">
+  <a href="https://imancognitivearch.github.io/universalmind-showcase/portfolio.html">Explore the interactive showcase</a> ·
+  <a href="https://github.com/ImanCognitiveArch/universalmind-showcase/releases/tag/v2.5.0">Showcase v2.5.0</a> ·
+  <a href="#engineering-gallery">Engineering gallery</a>
+</p>
+
+## Engineering gallery
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/um-illustration-1.webp" width="200" height="200" alt="Desktop evidence console"><br><strong>HAMOONI</strong><br>Structured document learning</td>
+    <td align="center"><img src="assets/um-illustration-2.webp" width="200" height="200" alt="Robot and lidar bench"><br><strong>Robotics</strong><br>Simulated sensor review</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/um-illustration-0.webp" width="200" height="200" alt="Financial ledger approval gate"><br><strong>Financial workflows</strong><br>Proposed approval pilot</td>
+    <td align="center"><img src="assets/um-illustration-3.webp" width="200" height="200" alt="Modular robot production line"><br><strong>Future purposes</strong><br>Scalable integration vision</td>
+  </tr>
+</table>
+
+## The human approval test
+
+```mermaid
+flowchart LR
+    A["Agent proposes"] --> B{"Evidence and approval?"}
+    B -->|"Missing or conflicting"| C["HOLD"]
+    B -->|"Human approves exact action"| D["Authorized adapter"]
+    C --> E["Review the record"]
+    D --> E
+    classDef hold fill:#684420,stroke:#e6ab55,color:#fff
+    class C hold
+```
+
+A model can write an excellent plan. The human still owns the approval. The diagram illustrates the intended boundary. Integrators must enforce authorization at execution.
+
+[Read the learning walkthrough](https://imancognitivearch.github.io/universalmind-showcase/portfolio.html#learning-proof) · [Explore application paths](https://imancognitivearch.github.io/universalmind-showcase/portfolio.html#learning-applications)
+
+---
+
+## Historical engineering notes
+
 
 ![Tests](https://img.shields.io/badge/Tests-458%2F458%20passing-brightgreen)
 ![Version](https://img.shields.io/badge/Version-v0.6.0--robotics--bridge-blue)
