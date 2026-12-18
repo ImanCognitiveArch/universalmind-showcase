@@ -50,6 +50,21 @@ vetolatch doctor</code></pre><p>Trusted local process; in-memory state and calle
 <article><h3>Inspect the runtime</h3><p>Route predictions, observed outcomes, calibration and pending correction proposals are recorded for operator review. Route accuracy and answer quality are measured separately.</p></article>
 </div>
 <p class="note"><strong>Evidence boundary.</strong> Recent live checks reported a local cited answer for an existing test-marked method, a local HOLD for an unknown method, and a successful proactive review. Synthetic records remain test material. Isolated regression tests establish plumbing, not real-world learning. Seven-day reliability, generalization and independent value remain to be demonstrated.</p>
+<h3 id="learning-proof">A new document changed HAMOONI’s answers</h3>
+<p><strong>Live desktop walkthrough.</strong> We asked four questions before and after adding a document with a new rule for the campus review demo. The same questions were repeated after reopening HAMOONI.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Question</th><th scope="col">Before intake</th><th scope="col">After intake and reopening</th></tr></thead>
+<tbody>
+<tr><th scope="row">How many independent sources does the review require?</th><td>HOLD</td><td>At least three</td></tr>
+<tr><th scope="row">Are two sources enough?</th><td>HOLD</td><td>No</td></tr>
+<tr><th scope="row">Are three sources enough?</th><td>HOLD</td><td>Yes</td></tr>
+<tr><th scope="row">What does an unrelated, unknown method require?</th><td>HOLD</td><td>HOLD</td></tr>
+</tbody>
+</table>
+</div>
+<p>HAMOONI answered locally and cited the document and registration time. This demonstrates that a structured rule can be retained and applied to later questions. The walkthrough used a rule written for the demo. Extraction from free-form text and generalization to new workflows remain open evaluation milestones.</p>
+<p><strong>How the project improves.</strong> Earlier testing exposed a source-count error. We fixed the comparison, added regression checks and verified the resulting behavior in the live runtime. The same workflow connects psychology’s emphasis on uncertainty and human judgment with software engineering’s emphasis on traceable evidence and repeatable tests.</p>
 <h3>Learning from the world, under human supervision</h3>
 <p><strong>Current capability:</strong> HAMOONI can retain accepted text from operator input, an inbox and curated feeds, associate it with provenance, and reuse bounded research methods in later responses. Supported structured declarations can be answered locally with a source and registration time. New skills are selected from reviewed templates; this is not unrestricted learning or retraining of the language model.</p>
 <div style="overflow-x:auto">
