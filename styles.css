@@ -74,7 +74,7 @@ h2 { max-width: 850px; font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: 1; le
 .collaboration { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .collab-copy { color: var(--muted); }
 .signature { color: var(--text); margin: 28px 0; }
-footer { min-height: 100px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .8rem; }
+footer { flex-wrap: wrap; gap: 12px 24px; padding-block: 20px; min-height: 100px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .8rem; }
 
 @media (max-width: 800px) {
   .nav nav { display: none; }
