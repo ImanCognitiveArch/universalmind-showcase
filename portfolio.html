@@ -5,9 +5,41 @@
 <link rel="stylesheet" href="styles.css?v=2.3.2"><style>
 h1{font-size:clamp(2.7rem,6vw,5.6rem);max-width:900px}.hero{padding:76px 0 54px}.eyebrow,.section-label,.kicker{font-size:.875rem}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tool{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--panel);display:flex;flex-direction:column;min-width:0}.tool h2{font-size:2rem;letter-spacing:-.03em}.tool p{color:#c5d2cd}.tool .button{margin-top:auto;align-self:flex-start}.tag{font-size:.875rem;color:var(--gold)}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#050b0a;padding:18px;border-radius:12px;border:1px solid var(--line)}.note{border-left:3px solid var(--gold);padding:16px 22px;color:#c5d2cd}.section{padding:60px 0}.nav nav a{font-size:.9rem}.text-link{display:inline-block;margin-top:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.steps p{color:#c5d2cd}.status-list{padding-left:20px}.status-list li{margin-bottom:16px}.nav{height:auto;min-height:76px;gap:20px;flex-wrap:wrap;padding-block:18px}.nav nav{flex-wrap:wrap}.tool small{font-size:.875rem}
 @media(max-width:850px){.tool-grid,.steps{grid-template-columns:1fr}.nav nav{display:flex;gap:16px}.hero{padding-top:45px}}
-</style></head><body>
+</style><style>
+.investor-intro{padding-block:clamp(32px,5vw,72px)}
+.investor-intro h2{font-size:clamp(2.2rem,4.5vw,4.4rem);max-width:900px;line-height:1.08}
+.investor-intro>p{max-width:840px}
+.investor-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.investor-cards article{border:1px solid var(--line,#38534a);border-radius:16px;overflow:hidden;background:var(--panel,#10201a)}
+.investor-cards img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.investor-cards article>div{padding:18px}
+.investor-cards h3{margin:0;font-size:1.25rem}
+.investor-cards p{font-size:.95rem;line-height:1.55}
+.investor-note{border-left:3px solid #73cbb0;padding:12px 18px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.95rem;line-height:1.5;border-top:2px solid #78bba8;border-bottom:2px solid #78bba8}
+table th,table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #36534a}
+table thead th{background:#18382e;color:#e4fff4;font-weight:700;border-bottom:2px solid #78bba8}
+table tbody th{font-weight:650;color:#b9ebd9}
+table tbody tr:nth-child(even){background:rgba(110,175,150,.07)}
+@media(max-width:850px){.investor-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.investor-cards{grid-template-columns:1fr}table th,table td{padding:8px}}
+</style>
+</head><body>
 <header class="nav shell"><a class="brand" href="portfolio.html">IMAN KHORAMI</a><nav><a href="#tools">Public tools</a><a href="#pilot">Try one workflow</a><a href="#hamooni-operational">HAMOONI checkpoint</a><a href="index.html">Research architecture</a></nav></header>
 <main>
+<section class="shell investor-intro" id="investor-overview" aria-labelledby="investor-title">
+<div class="section-label">UNIVERSALMIND · INVESTOR OVERVIEW</div>
+<h2 id="investor-title">From a document to a decision. From a decision to a robot.</h2>
+<p>HAMOONI is a supervised research runtime that retains structured evidence and uses it in later answers. Our ambition is to bring that traceable decision process to physical and digital systems at scale.</p>
+<div class="investor-cards">
+<article><img src="assets/um-illustration-1.webp" width="200" height="200" alt="Illustration of a desktop evidence review console"><div><h3>Working today</h3><p>A new document changed a local answer from HOLD to a cited rule. The answer persisted after reopening.</p><a href="#learning-proof">See the walkthrough</a></div></article>
+<article><img src="assets/um-illustration-2.webp" width="200" height="200" alt="Illustration of a robot and environmental sensors"><div><h3>Robotics</h3><p>Our rover simulation reviews conflicting sensor readings. Physical integration is a proposed milestone.</p><a href="#robotics">Explore the simulation</a></div></article>
+<article><img src="assets/um-illustration-0.webp" width="200" height="200" alt="Illustration of an approval gate for transaction records"><div><h3>Financial decisions</h3><p>A proposed pilot checks refund evidence and human approval before a consequential action.</p><a href="#enterprise">Inspect the workflow</a></div></article>
+<article><img src="assets/um-illustration-3.webp" width="200" height="200" alt="Illustration of a modular robot assembly line"><div><h3>Future purposes</h3><p>We envision reusable review components across robot fleets and other decision systems. Scale and societal benefits remain to be tested.</p><a href="#learning-applications">View the application map</a></div></article>
+</div>
+<p class="investor-note">A note from Iman. I care about what happens when a system says “I don’t know.” That pause gives a person room to check the evidence and decide what happens next.</p>
+<p><a class="button primary" href="#pilot">Discuss a design partnership</a> <a class="text-link" href="#learning-proof">Inspect the evidence</a></p>
+</section>
 <section class="hero shell"><div class="eyebrow">PSYCHOLOGY · HUMAN–AI INTERACTION · SOFTWARE</div><h1>Useful systems.<br>Visible evidence.<br><em>Human choice.</em></h1>
 <p class="lede">I build small tools that make approval, interaction boundaries and missing information inspectable. Start with one real workflow, then decide whether the tool earns a place in it.</p>
 <div class="actions"><a class="button primary" href="https://github.com/ImanCognitiveArch/relatiobench/issues/1">Try a local boundary check</a><a class="button" href="everyday.html">See an everyday approval example</a></div>
