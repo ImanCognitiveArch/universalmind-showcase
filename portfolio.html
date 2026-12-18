@@ -65,6 +65,49 @@ vetolatch doctor</code></pre><p>Trusted local process; in-memory state and calle
 </div>
 <p>HAMOONI answered locally and cited the document and registration time. This demonstrates that a structured rule can be retained and applied to later questions. The walkthrough used a rule written for the demo. Extraction from free-form text and generalization to new workflows remain open evaluation milestones.</p>
 <p><strong>How the project improves.</strong> Earlier testing exposed a source-count error. We fixed the comparison, added regression checks and verified the resulting behavior in the live runtime. The same workflow connects psychology’s emphasis on uncertainty and human judgment with software engineering’s emphasis on traceable evidence and repeatable tests.</p>
+<section aria-labelledby="learning-applications">
+<h3 id="learning-applications">One evidence workflow, many applications</h3>
+<p>The desktop demo starts with <code>campus-review-check.md</code>, which declares a minimum of three independent sources. The same pattern can be evaluated with other inputs once an adapter supplies structured observations and their provenance.</p>
+<figure style="margin-inline:0;overflow-x:auto">
+<div id="hamooni-learning-diagram" hidden></div>
+<pre id="hamooni-learning-diagram-source" hidden>flowchart TD
+  A["Verified desktop demo: document declares a three-source rule"] --&gt; C["Retain structured evidence with its source"]
+  B["Proposed inputs: robot sensor summaries, financial records, future sources"] -.-&gt; C
+  C --&gt; D["Apply the relevant rule and cite the evidence"]
+  D --&gt; E["Missing or conflicting evidence: HOLD"]
+  D --&gt; F["Reviewable result: answer or propose an action"]
+  F --&gt; G["Human approval for consequential actions"]
+  G -.-&gt; H["Potential application: robot movement review"]
+  G -.-&gt; I["Potential application: financial exception review"]
+  G -.-&gt; J["Future purposes: other decision workflows"]
+  classDef demonstrated fill:#174d40,stroke:#72e0b7,color:#fff
+  classDef prospective fill:#263c55,stroke:#99bde8,color:#fff
+  class A,C,D,E demonstrated
+  class B,F,G,H,I,J prospective</pre>
+<figcaption>Solid paths connect the evidence workflow and its decision points. Dashed paths indicate proposed integrations or applications. The rover simulation demonstrates a stop under sensor conflict. Live sensor learning, physical deployment and production financial integration still require validation.</figcaption>
+</figure>
+<details><summary>Explore the application examples</summary>
+<ul>
+<li><strong>Robotics.</strong> A camera and lidar adapter could send structured observations. Conflicting measurements can trigger a hold for review before a movement proposal proceeds.</li>
+<li><strong>Financial decisions.</strong> A ledger adapter could submit transaction and policy records. A duplicate credit or missing evidence can hold a refund proposal for a reviewer.</li>
+<li><strong>Future purposes.</strong> The same evidence and review pattern can be evaluated in other workflows by defining their inputs, decision rules and human approval boundaries.</li>
+</ul>
+</details>
+<script type="module">
+  const target = document.getElementById("hamooni-learning-diagram");
+  try {
+    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs");
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "dark" });
+    const source = document.getElementById("hamooni-learning-diagram-source");
+    const { svg } = await mermaid.render("hamooni-learning-flow", source.textContent.trim());
+    target.innerHTML = svg;
+    target.hidden = false;
+  } catch {
+    target.textContent = "The diagram could not load. The examples below describe the same workflow.";
+    target.hidden = false;
+  }
+</script>
+</section>
 <h3>Learning from the world, under human supervision</h3>
 <p><strong>Current capability:</strong> HAMOONI can retain accepted text from operator input, an inbox and curated feeds, associate it with provenance, and reuse bounded research methods in later responses. Supported structured declarations can be answered locally with a source and registration time. New skills are selected from reviewed templates; this is not unrestricted learning or retraining of the language model.</p>
 <div style="overflow-x:auto">
