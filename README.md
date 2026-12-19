@@ -122,3 +122,8 @@ The private engineering repository remains separate.
 
 Public page:
 https://imancognitivearch.github.io/universalmind-showcase/
+
+
+## Evidence and proof
+
+[Local Riemann hypothesis case study](RIEMANN_EPISTEMIC_CASE.md) describing the observed HOLD and the scope of the local evaluation.
